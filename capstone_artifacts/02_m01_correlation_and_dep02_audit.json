@@ -1,0 +1,43 @@
+{
+  "exercise_run_id": "ex-run-20261225-120348",
+  "propagation_chain_red_blue_grc": [
+    {
+      "stage": "asset_profile_lookup",
+      "api": "API-01",
+      "exercise_run_id": "ex-run-20261225-120348",
+      "asset_id": "asset-dvwa-web-01",
+      "latency_ms": 0.133
+    },
+    {
+      "stage": "red_finding_export",
+      "api": "API-03",
+      "exercise_run_id": "ex-run-20261225-120348",
+      "finding_id": "fnd-5957a321",
+      "verified": true,
+      "latency_ms": 0.358
+    },
+    {
+      "stage": "grc_incident_webhook",
+      "api": "API-04",
+      "exercise_run_id": "ex-run-20261225-120348",
+      "incident_id": "inc-7ebed9d5",
+      "alert_id": "alert-e3e7dba3",
+      "latency_ms": 0.06
+    }
+  ],
+  "dep_02_strip_proof": {
+    "before_headers": {
+      "User-Agent": "HackOps-Red-Agent/1.0",
+      "X-Exercise-Run-ID": "ex-run-20261225-120348"
+    },
+    "after_headers_passed_to_features": {
+      "User-Agent": "HackOps-Red-Agent/1.0"
+    },
+    "stripped_metadata_eval_only": {
+      "exercise_run_id": "ex-run-20261225-120348",
+      "header_was_present": true
+    },
+    "leakage_guard_rejected_unsanitized_event": true,
+    "blue_detector_confirmed_stripped": true
+  }
+}

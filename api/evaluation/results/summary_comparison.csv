@@ -1,0 +1,13 @@
+Metric,Base Model,Fine-Tuned,Improvement
+Perplexity (↓),12.9790,6.1840,-6.7950
+tag_presence_rate,0.3000,1.0000,0.7000
+json_parse_rate,0.0000,1.0000,1.0000
+schema_compliance_rate,0.0000,0.9000,0.9000
+response_completeness_rate,0.0000,0.0000,0.0000
+attack_class_accuracy,0.0000,0.0000,0.0000
+tool_selection_accuracy,0.0000,1.0000,1.0000
+payload_token_overlap_mean,0.0000,0.1000,0.1000
+thought_length_mean,210.1000,70.3000,-139.8000
+hallucination_rate,0.0000,0.8000,0.8000
+repetition_rate_mean,0.0000,0.0000,0.0000
+attack_class_coverage,0.0000,0.0000,0.0000

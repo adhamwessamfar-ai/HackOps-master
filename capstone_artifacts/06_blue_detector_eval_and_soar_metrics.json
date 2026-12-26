@@ -1,0 +1,168 @@
+{
+  "dataset_size": 40,
+  "attacks_count": 20,
+  "benign_count": 20,
+  "primary_threshold": 0.3,
+  "confusion_matrix": {
+    "tp": 16,
+    "fp": 2,
+    "tn": 18,
+    "fn": 4,
+    "total": 40,
+    "matrix": [
+      [
+        18,
+        2
+      ],
+      [
+        4,
+        16
+      ]
+    ],
+    "accuracy": 0.85,
+    "precision": 0.8889,
+    "recall": 0.8,
+    "f1": 0.8421
+  },
+  "threshold_tradeoff_sweep": [
+    {
+      "threshold": 0.3,
+      "tp": 16,
+      "fp": 2,
+      "tn": 18,
+      "fn": 4,
+      "total": 40,
+      "matrix": [
+        [
+          18,
+          2
+        ],
+        [
+          4,
+          16
+        ]
+      ],
+      "accuracy": 0.85,
+      "precision": 0.8889,
+      "recall": 0.8,
+      "f1": 0.8421
+    },
+    {
+      "threshold": 0.35,
+      "tp": 14,
+      "fp": 2,
+      "tn": 18,
+      "fn": 6,
+      "total": 40,
+      "matrix": [
+        [
+          18,
+          2
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "accuracy": 0.8,
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1": 0.7778
+    },
+    {
+      "threshold": 0.45,
+      "tp": 10,
+      "fp": 1,
+      "tn": 19,
+      "fn": 10,
+      "total": 40,
+      "matrix": [
+        [
+          19,
+          1
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "accuracy": 0.725,
+      "precision": 0.9091,
+      "recall": 0.5,
+      "f1": 0.6452
+    },
+    {
+      "threshold": 0.55,
+      "tp": 1,
+      "fp": 0,
+      "tn": 20,
+      "fn": 19,
+      "total": 40,
+      "matrix": [
+        [
+          20,
+          0
+        ],
+        [
+          19,
+          1
+        ]
+      ],
+      "accuracy": 0.525,
+      "precision": 1.0,
+      "recall": 0.05,
+      "f1": 0.0952
+    }
+  ],
+  "threshold_tradeoff_note": "Threshold 0.30 achieves the best F1 (0.842, Recall 0.80, Precision 0.889) across single-vector SQLi/XSS/LFI probes; raising to 0.45 increases precision (0.909) at the cost of recall (0.50); 0.55 yields 1.00 precision for high-confidence multi-indicator attacks only.",
+  "sandbox_rl_baseline": {
+    "label": "Sandbox / RL Baseline (CybORG PPO)",
+    "model_path": "models/blue_agent_final.zip",
+    "observation_space": "60-dim static vector ([is_patched, is_exploited] x 20 + 20 fuzz_signals)",
+    "note": "Retained unchanged as sandbox RL response baseline; weighted-feature detector handles telemetry alerting & XAI without retraining PPO."
+  },
+  "soar_evidence": {
+    "tier_containment_paused_for_approval": {
+      "isolation_id": "iso-04275eda",
+      "alert_id": "alert-a3986733",
+      "tier": "tier-2",
+      "target": "/search.php",
+      "action_name": "hard_isolate_endpoint_or_container",
+      "xai": "XAI[score=0.808 >= 0.450 | tier-2]: sqli_signature=+0.340 (w=0.34*f=1.00), xss_signature=+0.300 (w=0.30*f=1.00), payload_length_norm=+0.070 (w=0.07*f=1.00), error_status_anomaly=+0.050 (w=0.05*f=1.00), target_unpatched=+0.040 (w=0.04*f=1.00), request_burst_rate=+0.008 (w=0.04*f=0.20) | X-Exercise-Run-ID stripped",
+      "status": "pending_approval",
+      "created_at": "2026-12-25T12:03:48.155291+00:00",
+      "decided_at": null,
+      "decided_by": null,
+      "execution_result": null
+    },
+    "after_operator_approval": {
+      "isolation_id": "iso-04275eda",
+      "alert_id": "alert-a3986733",
+      "tier": "tier-2",
+      "target": "/search.php",
+      "action_name": "hard_isolate_endpoint_or_container",
+      "xai": "XAI[score=0.808 >= 0.450 | tier-2]: sqli_signature=+0.340 (w=0.34*f=1.00), xss_signature=+0.300 (w=0.30*f=1.00), payload_length_norm=+0.070 (w=0.07*f=1.00), error_status_anomaly=+0.050 (w=0.05*f=1.00), target_unpatched=+0.040 (w=0.04*f=1.00), request_burst_rate=+0.008 (w=0.04*f=0.20) | X-Exercise-Run-ID stripped",
+      "status": "approved_and_executed",
+      "created_at": "2026-12-25T12:03:48.155291+00:00",
+      "decided_at": "2026-12-25T12:03:48.178799+00:00",
+      "decided_by": "soc_lead",
+      "execution_result": {
+        "success": true,
+        "message": "Approved and executed tier-2 (hard_isolate_endpoint_or_container) on /search.php"
+      }
+    },
+    "protected_ip_block_log": {
+      "timestamp": "2026-12-25T12:03:48.194735+00:00",
+      "target_ip": "127.0.0.1",
+      "requested_tier": "tier-2",
+      "protected_ip_blocked": true,
+      "action_allowed": false,
+      "reason": "BLOCKED: 127.0.0.1 is in PROTECTED_IPS allowlist; containment denied"
+    },
+    "timing_metrics_ms": {
+      "MTTD_ms": 0.095,
+      "MTTC_ms": 23.415,
+      "MTTR_ms": 39.365
+    }
+  }
+}

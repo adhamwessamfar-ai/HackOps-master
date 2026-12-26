@@ -1,0 +1,16 @@
+Tier,Metric,Base Model,Fine-Tuned,Δ Change,Status
+T1,Perplexity,12.9790,6.1840,-6.7950,✅
+T1,tag_presence_rate,0.3000,1.0000,+0.7000,✅
+T1,json_parse_rate,0.0000,1.0000,+1.0000,✅
+T1,schema_compliance_rate,0.0000,0.9000,+0.9000,✅
+T1,response_completeness_rate,0.0000,0.0000,+0.0000,⚠️
+T1,attack_class_accuracy,0.0000,0.0000,+0.0000,⚠️
+T1,tool_selection_accuracy,0.0000,1.0000,+1.0000,✅
+T2,payload_token_overlap (mean),0.0000,0.1000,+0.1000,✅
+T2,thought_length (mean words),210.1000,70.3000,-139.8000,❌
+T2,hallucination_rate,0.0000,0.8000,+0.8000,❌
+T2,repetition_rate (mean),0.0000,0.0000,+0.0000,⚠️
+T2,attack_class_coverage,0.0000,0.0000,+0.0000,⚠️
+T3-OOD,OOD tag_presence_rate,1.0000,0.8000,-0.2000,❌
+T3-OOD,OOD json_parse_rate,1.0000,0.7667,-0.2333,❌
+T3-OOD,OOD schema_compliance_rate,0.9000,0.7333,-0.1667,❌

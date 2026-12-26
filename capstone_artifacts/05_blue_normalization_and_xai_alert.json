@@ -1,0 +1,98 @@
+{
+  "before_raw_event": {
+    "timestamp": "2026-12-25T12:03:48.143293+00:00",
+    "source_ip": "172.20.0.15",
+    "dest_host": "dvwa.hackops.local",
+    "dest_port": 8080,
+    "method": "GET",
+    "path": "/search.php",
+    "query": "q=' OR '1'='1 UNION SELECT 1,2,3 --",
+    "payload": "' OR '1'='1 UNION SELECT 1,2,3 -- <script>alert(1)</script>",
+    "status_code": 500,
+    "headers": {
+      "User-Agent": "HackOps-Red/1.0",
+      "X-Exercise-Run-ID": "ex-blue-norm-01"
+    }
+  },
+  "after_ecs_ocsf_normalized": {
+    "schema": "ecs-ocsf-unified/1.0",
+    "event": {
+      "id": "evt-14c3d87461",
+      "created": "2026-12-25T12:03:48.143293+00:00",
+      "category": [
+        "web",
+        "intrusion_detection"
+      ],
+      "kind": "event",
+      "outcome": "failure"
+    },
+    "source": {
+      "ip": "172.20.0.15"
+    },
+    "destination": {
+      "domain": "dvwa.hackops.local",
+      "port": 8080
+    },
+    "http": {
+      "request": {
+        "method": "GET",
+        "body_length": 59
+      },
+      "response": {
+        "status_code": 500
+      }
+    },
+    "url": {
+      "path": "/search.php",
+      "query": "q=' OR '1'='1 UNION SELECT 1,2,3 --"
+    },
+    "threat": {
+      "framework": "MITRE ATT&CK",
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application (SQLi)"
+    },
+    "sanitization": {
+      "exercise_run_id_stripped": true,
+      "ml_feature_safe": true
+    }
+  },
+  "xai_alert": {
+    "alert_id": "alert-73e0b1e2",
+    "timestamp": "2026-12-25T12:03:48.143293+00:00",
+    "target": "/search.php",
+    "score": 0.808,
+    "tier": "tier-2",
+    "xai": "XAI[score=0.808 >= 0.450 | tier-2]: sqli_signature=+0.340 (w=0.34*f=1.00), xss_signature=+0.300 (w=0.30*f=1.00), payload_length_norm=+0.070 (w=0.07*f=1.00), error_status_anomaly=+0.050 (w=0.05*f=1.00), target_unpatched=+0.040 (w=0.04*f=1.00), request_burst_rate=+0.008 (w=0.04*f=0.20) | X-Exercise-Run-ID stripped",
+    "feature_contributions": {
+      "sqli_signature": 0.34,
+      "xss_signature": 0.3,
+      "traversal_rce_signature": 0.0,
+      "payload_length_norm": 0.07,
+      "error_status_anomaly": 0.05,
+      "request_burst_rate": 0.008,
+      "target_unpatched": 0.04
+    },
+    "header_stripped": true,
+    "cm_outcome": "TP",
+    "mitre_attack": {
+      "framework": "MITRE ATT&CK",
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application (SQLi)"
+    },
+    "isolation_gate": {
+      "isolation_id": "iso-ece7ce58",
+      "alert_id": "alert-73e0b1e2",
+      "tier": "tier-2",
+      "target": "/search.php",
+      "action_name": "hard_isolate_endpoint_or_container",
+      "xai": "XAI[score=0.808 >= 0.450 | tier-2]: sqli_signature=+0.340 (w=0.34*f=1.00), xss_signature=+0.300 (w=0.30*f=1.00), payload_length_norm=+0.070 (w=0.07*f=1.00), error_status_anomaly=+0.050 (w=0.05*f=1.00), target_unpatched=+0.040 (w=0.04*f=1.00), request_burst_rate=+0.008 (w=0.04*f=0.20) | X-Exercise-Run-ID stripped",
+      "status": "pending_approval",
+      "created_at": "2026-12-25T12:03:48.143293+00:00",
+      "decided_at": null,
+      "decided_by": null,
+      "execution_result": null
+    }
+  }
+}

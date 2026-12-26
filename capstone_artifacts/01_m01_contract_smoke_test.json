@@ -1,0 +1,176 @@
+{
+  "generated_at": "2026-12-25T12:03:48.140326+00:00",
+  "exercise_run_id": "ex-run-20261225-120348",
+  "contracts": {
+    "API-01_valid": {
+      "request": "GET /api/v1/assets/profile?asset_id=asset-dvwa-web-01",
+      "status_code": 200,
+      "measured_latency_ms": 0.997,
+      "sla_under_500ms": true,
+      "response": {
+        "api": "API-01",
+        "exercise_run_id": "ex-run-20261225-120348",
+        "lookup_latency_ms": 0.133,
+        "profile": {
+          "asset_id": "asset-dvwa-web-01",
+          "bia_breach_cost_usd": 125000.0,
+          "bia_hourly_downtime_usd": 4500.0,
+          "business_unit": "e-commerce",
+          "criticality": "high",
+          "environment": "staging-range",
+          "exposed_endpoints": [
+            "/login.php",
+            "/search.php",
+            "/review.php",
+            "/profile.php",
+            "/upload.php"
+          ],
+          "hostname": "dvwa.hackops.local",
+          "ip": "127.0.0.1",
+          "owner": "appsec-team",
+          "port": 8080
+        }
+      }
+    },
+    "API-01_malformed_422": {
+      "request": "GET /api/v1/assets/profile?asset_id=bad$$id!!",
+      "status_code": 422,
+      "response": {
+        "code": "API-01-VALIDATION",
+        "error": "Unprocessable Entity",
+        "message": "Query parameter 'asset_id' is required and must match ^[a-zA-Z0-9._-]{3,64}$"
+      }
+    },
+    "API-03_valid_verified_poc": {
+      "request": {
+        "asset_id": "asset-dvwa-web-01",
+        "title": "SQL Injection to Reflected XSS Pivot Chain",
+        "summary": "Verified boolean/UNION SQLi in /search.php leading to session/user disclosure and reflected XSS in /review.php.",
+        "target_uri": "/search.php",
+        "cwe": "CWE-89",
+        "mitre_attack": "T1190",
+        "cvss": 8.8,
+        "verified": true,
+        "verification_method": "http_diff+sql_error_oracle+xss_reflection",
+        "chain_steps": [
+          {
+            "step": 1,
+            "phase": "Reconnaissance",
+            "mitre_attack": "T1595",
+            "target": "/search.php",
+            "action": "Parameter discovery on GET ?q=",
+            "evidence": "Form input 'q' reflected in query response"
+          },
+          {
+            "step": 2,
+            "phase": "Initial Access / Exploitation",
+            "mitre_attack": "T1190",
+            "target": "/search.php",
+            "action": "UNION-based SQLi payload: ' UNION SELECT 1,user(),database() --",
+            "evidence": "Verified DB banner & admin row returned (diff +412 bytes vs baseline)"
+          },
+          {
+            "step": 3,
+            "phase": "Execution / Pivot",
+            "mitre_attack": "T1059.007",
+            "target": "/review.php",
+            "action": "Reflected script payload: <script>alert(1)</script>",
+            "evidence": "Unescaped <script> tag confirmed in DOM response"
+          }
+        ]
+      },
+      "status_code": 201,
+      "measured_latency_ms": 0.764,
+      "response": {
+        "api": "API-03",
+        "exercise_run_id": "ex-run-20261225-120348",
+        "finding_id": "fnd-5957a321",
+        "latency_ms": 0.358,
+        "status": "accepted"
+      }
+    },
+    "API-03_unverified_rejected_422": {
+      "request": {
+        "verified": false,
+        "title": "SQL Injection to Reflected XSS Pivot Chain"
+      },
+      "status_code": 422,
+      "response": {
+        "code": "API-03-UNVERIFIED-REJECTED",
+        "error": "Unprocessable Entity",
+        "message": "Only verified PoC findings (verified=true) may be exported."
+      }
+    },
+    "API-03_malformed_422": {
+      "request": {
+        "asset_id": "asset-dvwa-web-01"
+      },
+      "status_code": 422,
+      "response": {
+        "code": "API-03-VALIDATION",
+        "error": "Unprocessable Entity",
+        "missing_fields": [
+          "title",
+          "cwe",
+          "mitre_attack",
+          "cvss",
+          "verified",
+          "chain_steps"
+        ]
+      }
+    },
+    "API-04_valid_incident_grc": {
+      "request": {
+        "asset_id": "asset-dvwa-web-01",
+        "alert_id": "alert-e3e7dba3",
+        "severity": "high",
+        "mitre_attack": "T1190",
+        "xai": "XAI[score=0.808 >= 0.450 | tier-2]: sqli_signature=+0.340 (w=0.34*f=1.00), xss_signature=+0.300 (w=0.30*f=1.00), payload_length_norm=+0.070 (w=0.07*f=1.00), error_status_anomaly=+0.050 (w=0.05*f=1.00), target_unpatched=+0.040 (w=0.04*f=1.00), request_burst_rate=+0.008 (w=0.04*f=0.20) | X-Exercise-Run-ID stripped",
+        "containment_status": "pending_approval",
+        "containment_cost_usd": 250.0
+      },
+      "status_code": 201,
+      "measured_latency_ms": 0.408,
+      "response": {
+        "api": "API-04",
+        "exercise_run_id": "ex-run-20261225-120348",
+        "incident": {
+          "alert_id": "alert-e3e7dba3",
+          "asset_id": "asset-dvwa-web-01",
+          "containment_status": "pending_approval",
+          "exercise_run_id": "ex-run-20261225-120348",
+          "grc_bia_roi": {
+            "bia_breach_cost_usd": 125000.0,
+            "containment_cost_usd": 250.0,
+            "estimated_avoided_loss_usd": 106250.0,
+            "net_roi_percent": 42400.0
+          },
+          "incident_id": "inc-7ebed9d5",
+          "mitre_attack": "T1190",
+          "recorded_at": "2026-12-25T12:03:48.139326+00:00",
+          "severity": "high",
+          "xai": "XAI[score=0.808 >= 0.450 | tier-2]: sqli_signature=+0.340 (w=0.34*f=1.00), xss_signature=+0.300 (w=0.30*f=1.00), payload_length_norm=+0.070 (w=0.07*f=1.00), error_status_anomaly=+0.050 (w=0.05*f=1.00), target_unpatched=+0.040 (w=0.04*f=1.00), request_burst_rate=+0.008 (w=0.04*f=0.20) | X-Exercise-Run-ID stripped"
+        },
+        "incident_id": "inc-7ebed9d5",
+        "latency_ms": 0.06,
+        "status": "recorded"
+      }
+    },
+    "API-04_malformed_422": {
+      "request": {
+        "asset_id": "asset-dvwa-web-01"
+      },
+      "status_code": 422,
+      "response": {
+        "code": "API-04-VALIDATION",
+        "error": "Unprocessable Entity",
+        "missing_fields": [
+          "alert_id",
+          "severity",
+          "xai",
+          "mitre_attack"
+        ]
+      }
+    }
+  }
+}

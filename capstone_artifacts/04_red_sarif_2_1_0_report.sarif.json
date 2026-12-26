@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "properties": {
+        "exercise_run_id": "ex-run-20261225-120348",
+        "total_verified_findings": 1,
+        "unverified_findings_exported": 0
+      },
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/search.php"
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Verified boolean/UNION SQLi in /search.php leading to session/user disclosure and reflected XSS in /review.php."
+          },
+          "properties": {
+            "asset_id": "asset-dvwa-web-01",
+            "chain_steps": [
+              {
+                "action": "Parameter discovery on GET ?q=",
+                "evidence": "Form input 'q' reflected in query response",
+                "mitre_attack": "T1595",
+                "phase": "Reconnaissance",
+                "step": 1,
+                "target": "/search.php"
+              },
+              {
+                "action": "UNION-based SQLi payload: ' UNION SELECT 1,user(),database() --",
+                "evidence": "Verified DB banner & admin row returned (diff +412 bytes vs baseline)",
+                "mitre_attack": "T1190",
+                "phase": "Initial Access / Exploitation",
+                "step": 2,
+                "target": "/search.php"
+              },
+              {
+                "action": "Reflected script payload: <script>alert(1)</script>",
+                "evidence": "Unescaped <script> tag confirmed in DOM response",
+                "mitre_attack": "T1059.007",
+                "phase": "Execution / Pivot",
+                "step": 3,
+                "target": "/review.php"
+              }
+            ],
+            "cvss_v3_score": 8.8,
+            "cwe": "CWE-89",
+            "exercise_run_id": "ex-run-20261225-120348",
+            "finding_id": "fnd-5957a321",
+            "mitre_attack": "T1190",
+            "verification_method": "http_diff+sql_error_oracle+xss_reflection",
+            "verified": true
+          },
+          "ruleId": "CWE-89"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "HackOps-Red-Verifier",
+          "rules": [
+            {
+              "id": "CWE-89",
+              "name": "SQL Injection to Reflected XSS Pivot Chain",
+              "properties": {
+                "cvss_v3_score": 8.8,
+                "cwe": "CWE-89",
+                "mitre_attack": "T1190",
+                "tags": [
+                  "security",
+                  "CWE-89",
+                  "T1190"
+                ]
+              },
+              "shortDescription": {
+                "text": "SQL Injection to Reflected XSS Pivot Chain"
+              }
+            }
+          ],
+          "version": "1.0.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

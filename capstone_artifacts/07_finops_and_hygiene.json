@@ -1,0 +1,43 @@
+{
+  "token_cost_table": [
+    {
+      "component": "Red Agent (Local 4-bit LoRA LLM Actioner)",
+      "deployment": "Local GPU (nf4 quantized)",
+      "est_input_tokens_per_step": "320-420",
+      "est_output_tokens_per_step": "160-180",
+      "est_total_tokens_per_10_step_run": "4800-6000 (3200-4200 input / 1600-1800 output)",
+      "token_estimation_basis": "System prompt in api/ai_integration.py (~290-320 tok + context) and measured thought_length_mean=70.3 words (~95 tok) + action JSON (~65-85 tok)",
+      "api_token_cost_usd_per_run": 0.0,
+      "measured_or_est_latency_ms": "1200\u20132800 ms (local GPU) / <5 ms (catalog fallback)"
+    },
+    {
+      "component": "Blue Defense Engine (Weighted Linear Detector + XAI)",
+      "deployment": "Local CPU (zero LLM tokens)",
+      "est_input_tokens_per_step": 0,
+      "est_output_tokens_per_step": 0,
+      "est_total_tokens_per_10_step_run": 0,
+      "api_token_cost_usd_per_run": 0.0,
+      "measured_or_est_latency_ms": "<1.0 ms (measured in-process)"
+    },
+    {
+      "component": "GRC / Enterprise Contracts (API-01, API-03, API-04)",
+      "deployment": "Local Flask API (zero LLM tokens)",
+      "est_input_tokens_per_step": 0,
+      "est_output_tokens_per_step": 0,
+      "est_total_tokens_per_10_step_run": 0,
+      "api_token_cost_usd_per_run": 0.0,
+      "measured_or_est_latency_ms": "API-01=0.997ms, API-03=0.764ms, API-04=0.408ms"
+    }
+  ],
+  "hardcoded_local_paths_scan_api_dir": {
+    "files_scanned": 27,
+    "hits_count": 0,
+    "hits": []
+  },
+  "grc_bia_roi_sample": {
+    "bia_breach_cost_usd": 125000.0,
+    "containment_cost_usd": 250.0,
+    "estimated_avoided_loss_usd": 106250.0,
+    "net_roi_percent": 42400.0
+  }
+}
